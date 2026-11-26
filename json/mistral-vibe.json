@@ -1,0 +1,51 @@
+{
+  "name": "Mistral Vibe",
+  "slug": "mistral-vibe",
+  "categories": [
+    20
+  ],
+  "date_created": "2026-11-26",
+  "type": "ct",
+  "platforms": ["pve"],
+  "architectures": ["amd64", "arm64"],
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 80,
+  "documentation": "https://docs.mistral.ai/vibe/code/overview",
+  "website": "https://mistral.ai/",
+  "repository": "https://github.com/mistralai/mistral-vibe",
+  "logo": "https://avatars.githubusercontent.com/u/132372032?v=4",
+  "description": "Mistral Vibe is an open-source CLI coding agent that reads your code, edits files and runs commands with approval prompts. This container exposes the CLI in a browser terminal through ttyd on port 80.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/mistral-vibe.sh",
+      "config_path": "/root/.vibe/config.toml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Sign in with your Mistral account or an API key in the browser terminal on first run.",
+      "type": "info"
+    },
+    {
+      "text": "ttyd exposes a root shell with no authentication. Restrict port 80 with a reverse proxy or firewall before exposing it publicly.",
+      "type": "warning"
+    },
+    {
+      "text": "Telemetry is enabled by default; set enable_telemetry = false in /root/.vibe/config.toml to disable it.",
+      "type": "info"
+    }
+  ]
+}
